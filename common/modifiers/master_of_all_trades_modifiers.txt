@@ -1,0 +1,34 @@
+﻿# Master of All Trades
+#
+# Permanent character modifier that suppresses all lifestyle experience gain
+# without producing negative XP values.
+#
+# CK3 computes gain as: (base_xp_gain + added_xp) * (1 + multiplier_bonuses)
+#
+# Monthly: base_xp_gain is 25 for the five main lifestyles and 20 for wanderer.
+# We cancel those totals exactly with the additive modifiers below, leaving
+# (0) * (anything) = 0. Any positive monthly multipliers therefore multiply zero.
+#
+# Event/activity XP: these use the non-monthly *_lifestyle_xp_gain_mult keys.
+# Setting those to -1 makes the multiplier factor zero, provided no other
+# positive non-monthly bonus applies (the mod zeroes the vanilla sources).
+master_of_all_trades_no_lifestyle_xp_modifier = {
+	icon = learning_negative
+	hide_effects = yes
+
+	# Monthly XP: 25 - 20 - 5 = 0 for the five main lifestyles; 20 - 20 = 0 for wanderer.
+	monthly_lifestyle_xp_gain_add = -20
+	monthly_diplomacy_lifestyle_xp_gain_add = -5
+	monthly_martial_lifestyle_xp_gain_add = -5
+	monthly_stewardship_lifestyle_xp_gain_add = -5
+	monthly_intrigue_lifestyle_xp_gain_add = -5
+	monthly_learning_lifestyle_xp_gain_add = -5
+
+	# Event/activity XP: make the multiplier factor exactly zero.
+	diplomacy_lifestyle_xp_gain_mult = -1
+	martial_lifestyle_xp_gain_mult = -1
+	stewardship_lifestyle_xp_gain_mult = -1
+	intrigue_lifestyle_xp_gain_mult = -1
+	learning_lifestyle_xp_gain_mult = -1
+	wanderer_lifestyle_xp_gain_mult = -1
+}

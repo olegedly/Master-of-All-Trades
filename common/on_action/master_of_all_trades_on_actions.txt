@@ -1,0 +1,20 @@
+﻿# Master of All Trades
+#
+# At the start of a new game, each human player has every lifestyle perk
+# unlocked and receives a permanent modifier that prevents any further
+# lifestyle experience gain.
+#
+# We hook on_game_start_after_lobby because that is the point where the
+# game knows which characters are controlled by human players.
+
+on_game_start_after_lobby = {
+	on_actions = {
+		master_of_all_trades_game_start
+	}
+}
+
+master_of_all_trades_game_start = {
+	effect = {
+		master_of_all_trades_grant_effect = yes
+	}
+}
