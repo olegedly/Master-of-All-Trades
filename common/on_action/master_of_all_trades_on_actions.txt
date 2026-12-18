@@ -18,3 +18,21 @@ master_of_all_trades_game_start = {
 		master_of_all_trades_grant_effect = yes
 	}
 }
+
+# Safety net: quarterly cleanup of any stray unspent perk points on the starting
+# character, in case an event, activity, or another mod bypasses the XP
+# suppression. Root is the character for quarterly_playable_pulse.
+quarterly_playable_pulse = {
+	on_actions = {
+		master_of_all_trades_quarterly_cleanup
+	}
+}
+
+master_of_all_trades_quarterly_cleanup = {
+	trigger = {
+		has_character_flag = master_of_all_trades_granted
+	}
+	effect = {
+		master_of_all_trades_clear_perk_points_effect = yes
+	}
+}

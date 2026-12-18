@@ -40,9 +40,14 @@ When a new game starts, every human player character:
 - Has any pre-existing lifestyle perk points cleared (up to 30 per lifestyle).
 - Receives a permanent, hidden character modifier that prevents any further
   lifestyle experience gain.
+- Receives no lifestyle experience from points of interest, event choices,
+  activities, scripted effects, or great projects; the non-monthly XP multiplier
+  is zeroed for every lifestyle.
 - Receives no lifestyle perk points from event choices, activities, scripted
   effects, great projects, and similar sources whenever they already have all
   27 perks in that lifestyle.
+- Has any stray unspent perk points automatically cleared each quarter. This is
+  a safety net for events or other mods that bypass the XP suppression.
 
 AI characters are not given the perks at start. The perk-point suppression is
 conditional: any character that has already unlocked every perk in a lifestyle
@@ -73,6 +78,11 @@ value and corrupt the XP total):
   camp/ecclesiastical buildings, monastic governments, and landless flavor
   modifiers are likewise set to 0 in the mod's copies so no positive monthly
   add can break the exact cancellation.
+
+**Safety-net cleanup:** a hook on `quarterly_playable_pulse` runs
+`master_of_all_trades_clear_perk_points_effect` for the flagged starting
+character. Any unspent perk points that appear despite the XP suppression are
+removed rather than left unspendable.
 
 ## Perk-point suppression
 
